@@ -1,5 +1,3 @@
-export default function Starred() {
-  return (
-    <div>Starred</div>
-  );
+export function Starred() {
+  return <div>Starred</div>;
 }

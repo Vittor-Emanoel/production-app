@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useReducer } from "react";
+import { Suspense, useReducer } from "react";
 import Toggle from "./Toggle";
 
 type Response = {
@@ -10,16 +10,16 @@ type Response = {
   };
 };
 
-const response = {
-  userName: "Mateus",
-} as unknown as Response;
+// const response = {
+//   userName: "Mateus",
+// } as unknown as Response;
 
 export default function PasswordTab() {
   const [isVisible, toggleVisibility] = useReducer((state) => !state, false);
 
   return (
     <div className="space-y-2">
-      {response.user.name}
+      {/* {response.user.name} */}
       <div className="space-y-1">
         <Label htmlFor="current">Current password</Label>
         <Input id="current" type="password" />
@@ -31,7 +31,11 @@ export default function PasswordTab() {
 
       <Button onClick={toggleVisibility}>Toggle</Button>
 
-      {isVisible && <Toggle />}
+      {isVisible && (
+        <Suspense fallback={<span>carreganado...</span>}>
+          <Toggle />
+        </Suspense>
+      )}
     </div>
   );
 }

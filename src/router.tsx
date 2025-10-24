@@ -1,11 +1,12 @@
 import { Route, Routes } from "react-router-dom";
 
 import { Loader2Icon } from "lucide-react";
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
+import { namedLazyLoad } from "./lib/namedLazyLoad";
 
-const Home = lazy(() => import("./pages/Home"));
-const History = lazy(() => import("./pages/History"));
-const Starred = lazy(() => import("./pages/Starred"));
+const { Home } = namedLazyLoad(() => import("./pages/Home"));
+const { History } = namedLazyLoad(() => import("./pages/History"));
+const { Starred } = namedLazyLoad(() => import("./pages/Starred"));
 
 export function Router() {
   return (
@@ -20,7 +21,7 @@ export function Router() {
       <Routes>
         <Route path="/playground/history" element={<History />} />
         <Route path="/playground/starred" element={<Starred />} />
-        <Route path="/playground/" element={<Home />} />
+        <Route path="/" element={<Home />} />
       </Routes>
     </Suspense>
   );
